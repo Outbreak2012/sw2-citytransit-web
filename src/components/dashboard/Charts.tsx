@@ -1,9 +1,6 @@
 'use client'
 
-<<<<<<< HEAD
 import { useEffect, useState } from 'react'
-=======
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
 import {
   LineChart,
   Line,
@@ -16,7 +13,6 @@ import {
   Legend,
   ResponsiveContainer,
 } from 'recharts'
-<<<<<<< HEAD
 import { analyticsService } from '@/services/analytics'
 import { Loader2 } from 'lucide-react'
 
@@ -116,35 +112,10 @@ export default function Charts() {
     )
   }
 
-=======
-
-const dataIngresos = [
-  { name: 'Lun', ingresos: 4000 },
-  { name: 'Mar', ingresos: 3000 },
-  { name: 'Mié', ingresos: 5000 },
-  { name: 'Jue', ingresos: 4500 },
-  { name: 'Vie', ingresos: 6000 },
-  { name: 'Sáb', ingresos: 5500 },
-  { name: 'Dom', ingresos: 4000 },
-]
-
-const dataPasajes = [
-  { name: 'Lun', pasajes: 400 },
-  { name: 'Mar', pasajes: 300 },
-  { name: 'Mié', pasajes: 500 },
-  { name: 'Jue', pasajes: 450 },
-  { name: 'Vie', pasajes: 600 },
-  { name: 'Sáb', pasajes: 550 },
-  { name: 'Dom', pasajes: 400 },
-]
-
-export default function Charts() {
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
   return (
     <div className="space-y-6">
       {/* Gráfico de ingresos */}
       <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
-<<<<<<< HEAD
         <div className="flex justify-between items-center mb-4">
           <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
             Ingresos Semanales
@@ -155,20 +126,11 @@ export default function Charts() {
             </span>
           )}
         </div>
-=======
-        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-          Ingresos Semanales
-        </h3>
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
         <ResponsiveContainer width="100%" height={300}>
           <LineChart data={dataIngresos}>
             <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
             <XAxis dataKey="name" stroke="#9CA3AF" />
-<<<<<<< HEAD
             <YAxis stroke="#9CA3AF" tickFormatter={formatCurrency} />
-=======
-            <YAxis stroke="#9CA3AF" />
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
             <Tooltip
               contentStyle={{
                 backgroundColor: '#1F2937',
@@ -176,10 +138,7 @@ export default function Charts() {
                 borderRadius: '8px',
                 color: '#F9FAFB',
               }}
-<<<<<<< HEAD
               formatter={(value: number) => [formatCurrency(value), 'Ingresos']}
-=======
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
             />
             <Legend />
             <Line
@@ -188,10 +147,7 @@ export default function Charts() {
               stroke="#0066e6"
               strokeWidth={2}
               dot={{ fill: '#0066e6' }}
-<<<<<<< HEAD
               name="Ingresos"
-=======
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
             />
           </LineChart>
         </ResponsiveContainer>
@@ -214,23 +170,14 @@ export default function Charts() {
                 borderRadius: '8px',
                 color: '#F9FAFB',
               }}
-<<<<<<< HEAD
               formatter={(value: number) => [value.toLocaleString(), 'Pasajes']}
             />
             <Legend />
             <Bar dataKey="pasajes" fill="#10b981" radius={[8, 8, 0, 0]} name="Pasajes" />
-=======
-            />
-            <Legend />
-            <Bar dataKey="pasajes" fill="#10b981" radius={[8, 8, 0, 0]} />
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
           </BarChart>
         </ResponsiveContainer>
       </div>
     </div>
   )
 }
-<<<<<<< HEAD
 
-=======
->>>>>>> fabac0f2f74003604ab000659c087738b2354031

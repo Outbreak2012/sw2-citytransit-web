@@ -1,6 +1,5 @@
 'use client'
 
-<<<<<<< HEAD
 import { useEffect, useState } from 'react'
 import { Users, CreditCard, Bus, TrendingUp, Loader2 } from 'lucide-react'
 import { analyticsService } from '@/services/analytics'
@@ -161,77 +160,16 @@ export default function StatsCards() {
               </div>
               <div className={`bg-gradient-to-br ${stat.gradient} p-3 rounded-xl shadow-md group-hover:scale-110 transition-transform duration-200`}>
                 <stat.icon className="h-5 w-5 text-white" />
-=======
-import { Users, CreditCard, Bus, TrendingUp } from 'lucide-react'
-
-const stats = [
-  {
-    name: 'Usuarios Activos',
-    value: '12,482',
-    change: '+12.5%',
-    icon: Users,
-    color: 'bg-blue-500',
-  },
-  {
-    name: 'Tarjetas Emitidas',
-    value: '8,921',
-    change: '+8.2%',
-    icon: CreditCard,
-    color: 'bg-green-500',
-  },
-  {
-    name: 'Vehículos en Operación',
-    value: '156',
-    change: '+2.3%',
-    icon: Bus,
-    color: 'bg-yellow-500',
-  },
-  {
-    name: 'Ingresos Diarios',
-    value: '$24,580',
-    change: '+15.3%',
-    icon: TrendingUp,
-    color: 'bg-purple-500',
-  },
-]
-
-export default function StatsCards() {
-  return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-      {stats.map((stat) => (
-        <div
-          key={stat.name}
-          className="bg-white dark:bg-gray-800 rounded-lg shadow p-6"
-        >
-          <div className="flex items-center">
-            <div className={`${stat.color} p-3 rounded-lg`}>
-              <stat.icon className="h-6 w-6 text-white" />
-            </div>
-            <div className="ml-4">
-              <p className="text-sm font-medium text-gray-500 dark:text-gray-400">
-                {stat.name}
-              </p>
-              <div className="flex items-baseline">
-                <p className="text-2xl font-semibold text-gray-900 dark:text-white">
-                  {stat.value}
-                </p>
-                <span className="ml-2 text-sm font-medium text-green-600">
-                  {stat.change}
-                </span>
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
               </div>
             </div>
           </div>
         </div>
       ))}
-<<<<<<< HEAD
       {error && (
         <div className="col-span-full text-xs text-neutral-400 dark:text-neutral-500 text-center mt-1">
           {error}
         </div>
       )}
-=======
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
     </div>
   )
 }

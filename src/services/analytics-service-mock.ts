@@ -61,7 +61,6 @@ const generateHourlyDemand = (): HourlyDemand[] => {
 
 const generateDemandPrediction = (routeId: number): DemandPrediction[] => {
   const data: DemandPrediction[] = []
-<<<<<<< HEAD
   const now = new Date()
   
   // Generar predicciones por hora para las próximas 24 horas
@@ -94,32 +93,6 @@ const generateDemandPrediction = (routeId: number): DemandPrediction[] => {
       limite_inferior: Math.round(demanda - confidence),
       limite_superior: Math.round(demanda + confidence),
       demanda_real: i < 3 ? Math.round(demanda + (Math.random() * 50 - 25)) : undefined
-=======
-  const today = new Date()
-  
-  for (let i = 0; i < 30; i++) {
-    const date = new Date(today)
-    date.setDate(date.getDate() + i)
-    
-    // Patrón semanal: más demanda entre semana, menos en fin de semana
-    const dayOfWeek = date.getDay()
-    const isWeekend = dayOfWeek === 0 || dayOfWeek === 6
-    const base = isWeekend ? 800 : 1200
-    
-    const trend = i * 5 // Tendencia creciente
-    const seasonal = Math.sin(i / 7 * Math.PI) * 100 // Variación semanal
-    const noise = Math.random() * 100 - 50
-    
-    const demanda = base + trend + seasonal + noise
-    const confidence = 200 + Math.random() * 100
-    
-    data.push({
-      fecha: date.toISOString().split('T')[0],
-      demanda_predicha: Math.round(demanda),
-      limite_inferior: Math.round(demanda - confidence),
-      limite_superior: Math.round(demanda + confidence),
-      demanda_real: i < 15 ? Math.round(demanda + (Math.random() * 50 - 25)) : undefined
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
     })
   }
   

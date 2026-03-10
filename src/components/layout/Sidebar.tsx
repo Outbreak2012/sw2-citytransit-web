@@ -13,10 +13,7 @@ import {
   LogOut,
   X,
 } from 'lucide-react'
-<<<<<<< HEAD
 import CityTransitLogo from '@/components/ui/CityTransitLogo'
-=======
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
 
 interface SidebarProps {
   open: boolean
@@ -62,16 +59,7 @@ export default function Sidebar({ open, setOpen }: SidebarProps) {
         <div className="flex flex-col h-full">
           {/* Logo */}
           <div className="flex items-center justify-between h-16 px-6 bg-gradient-to-r from-primary-500 to-secondary-500 shadow-soft">
-<<<<<<< HEAD
             <CityTransitLogo size="sm" variant="full" textClassName="text-white" />
-=======
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-white/20 rounded-lg flex items-center justify-center backdrop-blur-sm">
-                <Bus className="h-5 w-5 text-white" />
-              </div>
-              <span className="text-white text-xl font-bold tracking-tight">CityTransit</span>
-            </div>
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
             <button
               className="lg:hidden text-white hover:bg-white/20 p-1.5 rounded-lg transition-colors"
               onClick={() => setOpen(false)}

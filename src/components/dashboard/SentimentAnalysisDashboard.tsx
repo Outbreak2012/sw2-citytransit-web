@@ -2,15 +2,10 @@
 
 import { useQuery } from '@tanstack/react-query';
 import { analyticsService, type SentimentAnalysis } from '@/services/analytics-service';
-<<<<<<< HEAD
 import { exportService } from '@/services/export-service';
 import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip, BarChart, Bar, XAxis, YAxis, CartesianGrid } from 'recharts';
 import { MessageSquare, Smile, Frown, Meh, AlertCircle, ThumbsUp, Activity, Download, FileText } from 'lucide-react';
 import toast from 'react-hot-toast';
-=======
-import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip, BarChart, Bar, XAxis, YAxis, CartesianGrid } from 'recharts';
-import { MessageSquare, Smile, Frown, Meh, AlertCircle, ThumbsUp, Activity } from 'lucide-react';
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
 
 const SENTIMENT_COLORS = {
   positive: '#22c55e',
@@ -20,23 +15,16 @@ const SENTIMENT_COLORS = {
 
 export default function SentimentAnalysisDashboard() {
   // Query para obtener análisis de sentimientos
-<<<<<<< HEAD
   const { data: sentimentsRaw = [], isLoading: loading, error, refetch } = useQuery({
-=======
-  const { data: sentiments = [], isLoading: loading, error, refetch } = useQuery({
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
     queryKey: ['sentiment-analysis'],
     queryFn: () => analyticsService.getSentimentAnalysis(),
     refetchInterval: 5 * 60 * 1000, // Actualizar cada 5 minutos
     retry: 2,
   });
 
-<<<<<<< HEAD
   // Asegurar que sentiments siempre sea un array
   const sentiments = Array.isArray(sentimentsRaw) ? sentimentsRaw : [];
 
-=======
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
   // Query para obtener resumen de sentimientos
   const { data: summary } = useQuery({
     queryKey: ['sentiment-summary'],
@@ -73,11 +61,7 @@ export default function SentimentAnalysisDashboard() {
 
   // Top keywords
   const keywordCounts = sentiments.reduce((acc, s) => {
-<<<<<<< HEAD
     (s.keywords || []).forEach(keyword => {
-=======
-    s.keywords.forEach(keyword => {
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
       acc[keyword] = (acc[keyword] || 0) + 1;
     });
     return acc;
@@ -158,7 +142,6 @@ export default function SentimentAnalysisDashboard() {
     <div className="space-y-6">
       {/* Header y KPIs */}
       <div className="bg-white rounded-lg shadow-lg p-6">
-<<<<<<< HEAD
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-2xl font-bold text-gray-800 flex items-center gap-2">
             <MessageSquare className="w-6 h-6 text-blue-600" />
@@ -209,12 +192,6 @@ export default function SentimentAnalysisDashboard() {
             </button>
           </div>
         </div>
-=======
-        <h2 className="text-2xl font-bold text-gray-800 flex items-center gap-2 mb-6">
-          <MessageSquare className="w-6 h-6 text-blue-600" />
-          Análisis de Sentimientos (NLP)
-        </h2>
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
           <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-4">
@@ -222,13 +199,9 @@ export default function SentimentAnalysisDashboard() {
               <MessageSquare className="w-5 h-5 text-blue-600" />
               <span className="text-sm text-gray-600">Total Comentarios</span>
             </div>
-<<<<<<< HEAD
             <div className="text-3xl font-bold text-blue-600">
               {(summary?.positivos || 0) + (summary?.neutrales || 0) + (summary?.negativos || 0)}
             </div>
-=======
-            <div className="text-3xl font-bold text-blue-600">{sentiments.length}</div>
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
           </div>
 
           <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-lg p-4">
@@ -257,17 +230,11 @@ export default function SentimentAnalysisDashboard() {
               <span className="text-sm text-gray-600">Satisfacción</span>
             </div>
             <div className="text-3xl font-bold text-purple-600">
-<<<<<<< HEAD
               {(() => {
                 const total = (summary?.positivos || 0) + (summary?.neutrales || 0) + (summary?.negativos || 0);
                 if (total === 0) return 0;
                 return Math.round(((summary?.positivos || 0) / total) * 100);
               })()}%
-=======
-              {sentiments.length > 0 
-                ? Math.round((sentiments.filter(s => s.sentiment === 'positive').length / sentiments.length) * 100)
-                : 0}%
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
             </div>
           </div>
         </div>

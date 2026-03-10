@@ -54,11 +54,7 @@ export default function TarjetasPage() {
         tipoTarjeta: tarjeta.tipoTarjeta || 'ESTANDAR',
         saldo: tarjeta.saldo || 0,
         estado: tarjeta.estado || 'ACTIVA',
-<<<<<<< HEAD
         usuarioId: tarjeta.usuario?.usuarioId || null
-=======
-        usuarioId: tarjeta.usuario?.usuarioId?.toString() || ''
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
       })
     } else {
       setEditingTarjeta(null)
@@ -67,11 +63,7 @@ export default function TarjetasPage() {
         tipoTarjeta: 'ESTANDAR',
         saldo: 0,
         estado: 'ACTIVA',
-<<<<<<< HEAD
         usuarioId: null
-=======
-        usuarioId: ''
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
       })
     }
     setShowModal(true)
@@ -325,13 +317,8 @@ export default function TarjetasPage() {
                   Usuario (Opcional)
                 </label>
                 <select
-<<<<<<< HEAD
                   value={formData.usuarioId ?? ''}
                   onChange={(e) => setFormData({...formData, usuarioId: e.target.value ? parseInt(e.target.value) : null})}
-=======
-                  value={formData.usuarioId}
-                  onChange={(e) => setFormData({...formData, usuarioId: e.target.value})}
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
                 >
                   <option value="">Sin asignar</option>

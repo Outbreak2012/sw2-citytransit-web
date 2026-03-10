@@ -101,7 +101,6 @@ class AnalyticsService {
       }))
     }
     
-<<<<<<< HEAD
     try {
       const response = await analyticsClient.get('/api/v1/analytics/demand/predict', { params })
       const data = response.data
@@ -121,10 +120,6 @@ class AnalyticsService {
       console.error('Error fetching demand prediction:', error)
       return []
     }
-=======
-    const response = await analyticsClient.get('/api/v1/analytics/demand/predict', { params })
-    return response.data
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
   }
 
   // Predicción de demanda por hora
@@ -144,7 +139,6 @@ class AnalyticsService {
       }))
     }
     
-<<<<<<< HEAD
     try {
       const response = await analyticsClient.get('/api/v1/testing/realistic-demand', { params })
       const data = response.data
@@ -158,15 +152,10 @@ class AnalyticsService {
       console.error('Error fetching hourly demand prediction:', error)
       return []
     }
-=======
-    const response = await analyticsClient.get('/api/v1/testing/realistic-demand', { params })
-    return response.data
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
   }
 
   // Segmentación de usuarios con DBSCAN
   async getUserSegmentation(): Promise<UserSegment[]> {
-<<<<<<< HEAD
     try {
       const response = await analyticsClient.get('/api/v1/analytics/users/clusters')
       const data = response.data
@@ -199,10 +188,6 @@ class AnalyticsService {
       console.error('Error fetching user segmentation:', error)
       return []
     }
-=======
-    const response = await analyticsClient.get('/api/v1/analytics/users/clusters')
-    return response.data
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
   }
 
   // Análisis de sentimientos con BERT
@@ -225,7 +210,6 @@ class AnalyticsService {
       }))
     }
     
-<<<<<<< HEAD
     try {
       const response = await analyticsClient.get('/api/v1/analytics/sentiment/summary', { params })
       const data = response.data
@@ -345,10 +329,6 @@ class AnalyticsService {
     }
     const options = keywords[sentiment]
     return options.slice(0, 2 + Math.floor(Math.random() * 2))
-=======
-    const response = await analyticsClient.get('/api/v1/analytics/sentiment/summary', { params })
-    return response.data
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
   }
 
   // Resumen de sentimientos
@@ -373,7 +353,6 @@ class AnalyticsService {
       }
     }
     
-<<<<<<< HEAD
     try {
       const response = await analyticsClient.get('/api/v1/analytics/sentiment/summary', { params })
       const data = response.data
@@ -420,10 +399,6 @@ class AnalyticsService {
         tendencia: 'neutral'
       }
     }
-=======
-    const response = await analyticsClient.get('/api/v1/analytics/sentiment/summary', { params })
-    return response.data
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
   }
 
   // Obtener reporte analítico completo
@@ -442,7 +417,6 @@ class AnalyticsService {
     razon: string
     datos: any
   }[]> {
-<<<<<<< HEAD
     try {
       const response = await analyticsClient.get('/api/v1/analytics/users/outliers')
       const data = response.data
@@ -461,10 +435,6 @@ class AnalyticsService {
       console.error('Error fetching outliers:', error)
       return []
     }
-=======
-    const response = await analyticsClient.get('/api/v1/analytics/users/outliers')
-    return response.data
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
   }
 
   // Entrenar modelo LSTM (solo para admins)
@@ -500,7 +470,6 @@ class AnalyticsService {
     const response = await analyticsClient.get('/api/v1/metrics/summary')
     return response.data
   }
-<<<<<<< HEAD
 
   // Obtener KPIs simplificados para dashboard
   async getKPIs(): Promise<{
@@ -683,8 +652,3 @@ class AnalyticsService {
 
 export const analyticsService = new AnalyticsService()
 
-=======
-}
-
-export const analyticsService = new AnalyticsService()
->>>>>>> fabac0f2f74003604ab000659c087738b2354031

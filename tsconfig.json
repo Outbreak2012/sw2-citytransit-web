@@ -13,10 +13,7 @@
     "isolatedModules": true,
     "jsx": "preserve",
     "incremental": true,
-<<<<<<< HEAD
     "types": ["jest", "node", "@testing-library/jest-dom"],
-=======
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
     "plugins": [
       {
         "name": "next"

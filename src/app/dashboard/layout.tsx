@@ -1,33 +1,25 @@
-﻿'use client'
+'use client'
 
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useAuthStore } from '@/store/authStore'
-<<<<<<< HEAD
 import { 
   LayoutDashboard, Users, CreditCard, Bus, Route, LogOut, Menu, Brain,
   Settings, BarChart3, Activity, Shield, ChevronDown, ChevronRight, PieChart
 } from 'lucide-react'
 import CityTransitLogo from '@/components/ui/CityTransitLogo'
-=======
-import { LayoutDashboard, Users, CreditCard, Bus, Route, LogOut, Menu, Brain } from 'lucide-react'
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
 import { useState } from 'react'
 
 const menuItems = [
   { icon: LayoutDashboard, label: 'Dashboard', href: '/dashboard' },
   { icon: Brain, label: 'ML & Deep Learning', href: '/dashboard/ml' },
-<<<<<<< HEAD
   { icon: PieChart, label: 'Business Intelligence', href: '/dashboard/bi' },
-=======
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
   { icon: Users, label: 'Usuarios', href: '/dashboard/usuarios' },
   { icon: CreditCard, label: 'Tarjetas', href: '/dashboard/tarjetas' },
   { icon: Bus, label: 'Vehículos', href: '/dashboard/vehiculos' },
   { icon: Route, label: 'Rutas', href: '/dashboard/rutas' }
 ]
 
-<<<<<<< HEAD
 const adminItems = [
   { icon: BarChart3, label: 'Reportes', href: '/dashboard/reportes' },
   { icon: Activity, label: 'Monitoreo', href: '/dashboard/monitoreo' },
@@ -35,17 +27,12 @@ const adminItems = [
   { icon: Settings, label: 'Configuración', href: '/dashboard/configuracion' }
 ]
 
-=======
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   const router = useRouter()
   const { user, logout } = useAuthStore()
   const [sidebarOpen, setSidebarOpen] = useState(true)
-<<<<<<< HEAD
   const [adminMenuOpen, setAdminMenuOpen] = useState(true)
-=======
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
 
   const handleLogout = () => {
     logout()
@@ -61,16 +48,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           <div className="p-4 border-b border-neutral-200 dark:border-slate-700">
             <div className="flex items-center justify-between">
               {sidebarOpen && (
-<<<<<<< HEAD
                 <CityTransitLogo size="sm" variant="full" textClassName="text-neutral-900 dark:text-neutral-50" />
-=======
-                <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 bg-gradient-to-br from-primary-400 to-secondary-400 rounded-lg flex items-center justify-center">
-                    <Bus className="w-5 h-5 text-white" />
-                  </div>
-                  <h2 className="text-xl font-bold text-neutral-900 dark:text-neutral-50">PayTransit</h2>
-                </div>
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
               )}
               <button
                 onClick={() => setSidebarOpen(!sidebarOpen)}
@@ -82,11 +60,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           </div>
 
           {/* Navigation */}
-<<<<<<< HEAD
           <nav className="flex-1 p-4 space-y-2 overflow-y-auto">
-=======
-          <nav className="flex-1 p-4 space-y-2">
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
             {menuItems.map((item) => {
               const Icon = item.icon
               const isActive = pathname === item.href
@@ -108,7 +82,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 </Link>
               )
             })}
-<<<<<<< HEAD
 
             {/* Admin Section Separator */}
             {sidebarOpen && (
@@ -149,8 +122,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 </Link>
               )
             })}
-=======
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
           </nav>
 
           {/* User Info & Logout */}

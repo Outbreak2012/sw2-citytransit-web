@@ -11,11 +11,7 @@ export default function LSTMPredictionChart() {
   const [diasAdelante] = useState(1); // 1 día = 24 horas
 
   // Query para obtener predicciones LSTM
-<<<<<<< HEAD
   const { data: predictionsRaw = [], isLoading: loading, error, refetch } = useQuery({
-=======
-  const { data: predictions = [], isLoading: loading, error, refetch } = useQuery({
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
     queryKey: ['lstm-prediction', selectedRoute, diasAdelante],
     queryFn: () => analyticsService.getDemandPrediction({
       ruta: selectedRoute,
@@ -25,12 +21,9 @@ export default function LSTMPredictionChart() {
     retry: 2,
   });
 
-<<<<<<< HEAD
   // Asegurar que predictions siempre sea un array
   const predictions = Array.isArray(predictionsRaw) ? predictionsRaw : [];
 
-=======
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
   if (loading) {
     return (
       <div className="bg-white rounded-lg shadow-lg p-6">
@@ -70,7 +63,6 @@ export default function LSTMPredictionChart() {
 
   const chartData = predictions.map((pred) => {
     const time = new Date(pred.timestamp);
-<<<<<<< HEAD
     const lower = pred.confidence_interval?.lower ?? (pred.predicted_passengers * 0.8);
     const upper = pred.confidence_interval?.upper ?? (pred.predicted_passengers * 1.2);
     return {
@@ -79,54 +71,31 @@ export default function LSTMPredictionChart() {
       real: pred.actual_passengers ? Math.round(pred.actual_passengers) : null,
       min: Math.round(lower),
       max: Math.round(upper),
-=======
-    return {
-      hora: time.toLocaleTimeString('es-BO', { hour: '2-digit', minute: '2-digit' }),
-      pasajeros: Math.round(pred.predicted_passengers),
-      real: pred.actual_passengers ? Math.round(pred.actual_passengers) : null,
-      min: Math.round(pred.confidence_interval.lower),
-      max: Math.round(pred.confidence_interval.upper),
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
     };
   });
 
   // Calcular métricas
   const maxPassengers = predictions.length > 0 
-<<<<<<< HEAD
     ? Math.max(...predictions.map(p => p.predicted_passengers || 0))
-=======
-    ? Math.max(...predictions.map(p => p.predicted_passengers))
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
     : 0;
   
   const maxPrediction = predictions.find(p => p.predicted_passengers === maxPassengers);
   
   const avgConfidence = predictions.length > 0
     ? predictions.reduce((acc, p) => {
-<<<<<<< HEAD
         const lower = p.confidence_interval?.lower ?? (p.predicted_passengers * 0.8);
         const upper = p.confidence_interval?.upper ?? (p.predicted_passengers * 1.2);
         const range = upper - lower;
         const confidence = p.predicted_passengers ? 1 - (range / p.predicted_passengers) : 0.8;
         return acc + Math.max(0, Math.min(1, confidence));
-=======
-        const range = p.confidence_interval.upper - p.confidence_interval.lower;
-        const confidence = 1 - (range / p.predicted_passengers);
-        return acc + confidence;
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
       }, 0) / predictions.length
     : 0;
 
   // Determinar tendencia
   const firstHalf = predictions.slice(0, Math.floor(predictions.length / 2));
   const secondHalf = predictions.slice(Math.floor(predictions.length / 2));
-<<<<<<< HEAD
   const avgFirst = firstHalf.length > 0 ? firstHalf.reduce((acc, p) => acc + (p.predicted_passengers || 0), 0) / firstHalf.length : 0;
   const avgSecond = secondHalf.length > 0 ? secondHalf.reduce((acc, p) => acc + (p.predicted_passengers || 0), 0) / secondHalf.length : 0;
-=======
-  const avgFirst = firstHalf.reduce((acc, p) => acc + p.predicted_passengers, 0) / firstHalf.length;
-  const avgSecond = secondHalf.reduce((acc, p) => acc + p.predicted_passengers, 0) / secondHalf.length;
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
   const trend = avgSecond > avgFirst ? 'CRECIENTE' : avgSecond < avgFirst ? 'DECRECIENTE' : 'ESTABLE';
 
   const getTrendIcon = () => {

@@ -34,7 +34,6 @@ export default function UserSegmentationDashboard() {
     }
   }
 
-<<<<<<< HEAD
   // Asegurar que segments es un array
   const safeSegments = Array.isArray(segments) ? segments : [];
 
@@ -50,20 +49,6 @@ export default function UserSegmentationDashboard() {
     frecuencia: seg.avg_frequency || 0,
     gasto: (seg.avg_spending || 0) / 10, // Normalizado
     rutas: (seg.preferred_routes || []).length
-=======
-  const chartData = segments.map(seg => ({
-    segmento: seg.segmento,
-    usuarios: seg.cantidad,
-    frecuencia: seg.frecuenciaPromedio,
-    gasto: seg.gastoPromedio
-  }))
-
-  const radarData = segments.map(seg => ({
-    subject: seg.segmento,
-    frecuencia: seg.frecuenciaPromedio,
-    gasto: seg.gastoPromedio / 10, // Normalizado
-    rutas: seg.rutasPreferidas.length
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
   }))
 
   if (loading) {
@@ -108,11 +93,7 @@ export default function UserSegmentationDashboard() {
                 <Users className="w-5 h-5 text-primary-600 dark:text-primary-400" />
                 <span className="text-sm font-semibold text-primary-700 dark:text-primary-300">Segmentos</span>
               </div>
-<<<<<<< HEAD
               <p className="text-2xl font-bold text-primary-700 dark:text-primary-300">{safeSegments.length}</p>
-=======
-              <p className="text-2xl font-bold text-primary-700 dark:text-primary-300">{segments.length}</p>
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
             </div>
 
             <div className="p-4 bg-gradient-to-br from-secondary-50 to-secondary-100 dark:from-secondary-900/20 dark:to-secondary-800/20 rounded-xl">
@@ -121,11 +102,7 @@ export default function UserSegmentationDashboard() {
                 <span className="text-sm font-semibold text-secondary-700 dark:text-secondary-300">Total Usuarios</span>
               </div>
               <p className="text-2xl font-bold text-secondary-700 dark:text-secondary-300">
-<<<<<<< HEAD
                 {safeSegments.reduce((sum, s) => sum + (s.user_count || 0), 0)}
-=======
-                {segments.reduce((sum, s) => sum + s.cantidad, 0)}
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
               </p>
             </div>
 
@@ -135,11 +112,7 @@ export default function UserSegmentationDashboard() {
                 <span className="text-sm font-semibold text-accent-700 dark:text-accent-300">Gasto Prom.</span>
               </div>
               <p className="text-2xl font-bold text-accent-700 dark:text-accent-300">
-<<<<<<< HEAD
                 ${safeSegments.length > 0 ? (safeSegments.reduce((sum, s) => sum + (s.avg_spending || 0), 0) / safeSegments.length).toFixed(0) : 0}
-=======
-                ${(segments.reduce((sum, s) => sum + s.gastoPromedio, 0) / segments.length).toFixed(0)}
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
               </p>
             </div>
 
@@ -148,11 +121,7 @@ export default function UserSegmentationDashboard() {
                 <AlertCircle className="w-5 h-5 text-danger-600 dark:text-danger-400" />
                 <span className="text-sm font-semibold text-danger-700 dark:text-danger-300">Outliers</span>
               </div>
-<<<<<<< HEAD
               <p className="text-2xl font-bold text-danger-700 dark:text-danger-300">{Array.isArray(outliers) ? outliers.length : 0}</p>
-=======
-              <p className="text-2xl font-bold text-danger-700 dark:text-danger-300">{outliers.length}</p>
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
             </div>
           </div>
 
@@ -210,31 +179,18 @@ export default function UserSegmentationDashboard() {
 
       {/* Segments Details */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-<<<<<<< HEAD
         {safeSegments.map((segment, index) => (
           <div key={segment.cluster_id} className="card-pastel hover:shadow-xl transition-all duration-200">
             <div className="p-5">
               <div className="flex items-center justify-between mb-4">
                 <h4 className="text-lg font-bold text-neutral-900 dark:text-neutral-50">
                   {segment.cluster_name || `Cluster ${segment.cluster_id}`}
-=======
-        {segments.map((segment, index) => (
-          <div key={segment.segmento} className="card-pastel hover:shadow-xl transition-all duration-200">
-            <div className="p-5">
-              <div className="flex items-center justify-between mb-4">
-                <h4 className="text-lg font-bold text-neutral-900 dark:text-neutral-50">
-                  {segment.segmento}
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
                 </h4>
                 <div
                   className="w-12 h-12 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-md"
                   style={{ background: `linear-gradient(135deg, ${COLORS[index % COLORS.length]}, ${COLORS[(index + 1) % COLORS.length]})` }}
                 >
-<<<<<<< HEAD
                   {segment.user_count || 0}
-=======
-                  {segment.cantidad}
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
                 </div>
               </div>
 
@@ -242,41 +198,25 @@ export default function UserSegmentationDashboard() {
                 <div className="flex justify-between">
                   <span className="text-neutral-600 dark:text-neutral-400">Frecuencia:</span>
                   <span className="font-semibold text-neutral-900 dark:text-neutral-50">
-<<<<<<< HEAD
                     {(segment.avg_frequency || 0).toFixed(1)} viajes/mes
-=======
-                    {segment.frecuenciaPromedio.toFixed(1)} viajes/mes
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-neutral-600 dark:text-neutral-400">Gasto Promedio:</span>
                   <span className="font-semibold text-neutral-900 dark:text-neutral-50">
-<<<<<<< HEAD
                     ${(segment.avg_spending || 0).toFixed(0)}
-=======
-                    ${segment.gastoPromedio.toFixed(0)}
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-neutral-600 dark:text-neutral-400">Horario Pico:</span>
                   <span className="font-semibold text-neutral-900 dark:text-neutral-50">
-<<<<<<< HEAD
                     {segment.characteristics?.peak_hours?.[0] || 'N/A'}
-=======
-                    {segment.caracteristicas.horarioPico}
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-neutral-600 dark:text-neutral-400">Tipo:</span>
                   <span className="font-semibold text-neutral-900 dark:text-neutral-50">
-<<<<<<< HEAD
                     {segment.characteristics?.user_type || 'Usuario'}
-=======
-                    {segment.caracteristicas.tipoUsuario}
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
                   </span>
                 </div>
               </div>
@@ -286,11 +226,7 @@ export default function UserSegmentationDashboard() {
                   Rutas Preferidas:
                 </p>
                 <div className="flex flex-wrap gap-1">
-<<<<<<< HEAD
                   {(segment.preferred_routes || []).slice(0, 3).map((ruta, idx) => (
-=======
-                  {segment.rutasPreferidas.slice(0, 3).map((ruta, idx) => (
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
                     <span
                       key={idx}
                       className="px-2 py-1 bg-neutral-100 dark:bg-slate-700 text-neutral-700 dark:text-neutral-300 rounded-lg text-xs font-medium"
@@ -306,11 +242,7 @@ export default function UserSegmentationDashboard() {
                   Días Preferidos:
                 </p>
                 <div className="flex flex-wrap gap-1">
-<<<<<<< HEAD
                   {(segment.characteristics?.preferred_days || []).map((dia, idx) => (
-=======
-                  {segment.caracteristicas.diasPreferidos.map((dia, idx) => (
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
                     <span
                       key={idx}
                       className="px-2 py-1 bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 rounded text-xs font-medium"

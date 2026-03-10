@@ -6,7 +6,6 @@ import DemandPredictionChart from '@/components/dashboard/DemandPredictionChart'
 import LSTMPredictionChart from '@/components/dashboard/LSTMPredictionChart';
 import SentimentAnalysisDashboard from '@/components/dashboard/SentimentAnalysisDashboard';
 import OccupancyMonitor from '@/components/dashboard/OccupancyMonitor';
-<<<<<<< HEAD
 import UserSegmentationDashboard from '@/components/dashboard/UserSegmentationDashboard';
 import AlertsDashboard from '@/components/dashboard/AlertsDashboard';
 import PredictionHistoryDashboard from '@/components/dashboard/PredictionHistoryDashboard';
@@ -15,12 +14,6 @@ import { Brain, TrendingUp, MessageSquare, Camera, BarChart3, Activity, AlertCir
 import { analyticsService } from '@/services/analytics-service';
 
 type Tab = 'overview' | 'demand' | 'lstm' | 'sentiment' | 'occupancy' | 'segmentation' | 'alerts' | 'history';
-=======
-import { Brain, TrendingUp, MessageSquare, Camera, BarChart3, Activity, AlertCircle } from 'lucide-react';
-import { analyticsService } from '@/services/analytics-service';
-
-type Tab = 'overview' | 'demand' | 'lstm' | 'sentiment' | 'occupancy';
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
 
 export default function MLDashboardPage() {
   const [activeTab, setActiveTab] = useState<Tab>('overview');
@@ -45,12 +38,9 @@ export default function MLDashboardPage() {
     { id: 'lstm' as Tab, name: 'LSTM (Series)', icon: Brain },
     { id: 'sentiment' as Tab, name: 'Sentimientos', icon: MessageSquare },
     { id: 'occupancy' as Tab, name: 'Ocupación', icon: Camera },
-<<<<<<< HEAD
     { id: 'segmentation' as Tab, name: 'Segmentación', icon: Users },
     { id: 'alerts' as Tab, name: 'Alertas', icon: Bell },
     { id: 'history' as Tab, name: 'Historial', icon: History },
-=======
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
   ];
 
   return (
@@ -110,12 +100,9 @@ export default function MLDashboardPage() {
       <div className="max-w-7xl mx-auto p-6">
         {activeTab === 'overview' && (
           <div className="space-y-6">
-<<<<<<< HEAD
             {/* KPIs en Tiempo Real */}
             <RealtimeKPIDashboard />
             
-=======
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
             <div className="bg-white rounded-lg shadow-lg p-6">
               <h2 className="text-2xl font-bold text-gray-800 mb-4">
                 Resumen de Modelos de IA
@@ -141,18 +128,12 @@ export default function MLDashboardPage() {
                   <p className="text-sm text-gray-700 mb-3">
                     Regresión lineal múltiple con 10 features para predecir pasajeros por hora.
                   </p>
-<<<<<<< HEAD
                   <div className="flex justify-between items-center text-xs">
                     <span className="text-gray-600">10,000+ transacciones</span>
                     <span className="bg-blue-600 text-white px-2 py-1 rounded-full font-semibold">85% ✓</span>
                   </div>
                   <div className="mt-2 h-2 bg-blue-200 rounded-full overflow-hidden">
                     <div className="h-full bg-blue-600 rounded-full" style={{width: '85%'}}></div>
-=======
-                  <div className="flex justify-between text-xs">
-                    <span className="text-gray-600">Modelo: OLS Regression</span>
-                    <span className="text-blue-600 font-semibold">30% ML</span>
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
                   </div>
                 </div>
 
@@ -171,18 +152,12 @@ export default function MLDashboardPage() {
                   <p className="text-sm text-gray-700 mb-3">
                     Red neuronal LSTM de 2 capas para series temporales con horizonte de 12 horas.
                   </p>
-<<<<<<< HEAD
                   <div className="flex justify-between items-center text-xs">
                     <span className="text-gray-600">Modelo entrenado</span>
                     <span className="bg-purple-600 text-white px-2 py-1 rounded-full font-semibold">90% ✓</span>
                   </div>
                   <div className="mt-2 h-2 bg-purple-200 rounded-full overflow-hidden">
                     <div className="h-full bg-purple-600 rounded-full" style={{width: '90%'}}></div>
-=======
-                  <div className="flex justify-between text-xs">
-                    <span className="text-gray-600">Arquitectura: 50-50-1</span>
-                    <span className="text-purple-600 font-semibold">20% DL</span>
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
                   </div>
                 </div>
 
@@ -199,7 +174,6 @@ export default function MLDashboardPage() {
                     </div>
                   </div>
                   <p className="text-sm text-gray-700 mb-3">
-<<<<<<< HEAD
                     Procesamiento de lenguaje natural con 492 comentarios analizados.
                   </p>
                   <div className="flex justify-between items-center text-xs">
@@ -208,13 +182,6 @@ export default function MLDashboardPage() {
                   </div>
                   <div className="mt-2 h-2 bg-green-200 rounded-full overflow-hidden">
                     <div className="h-full bg-green-600 rounded-full" style={{width: '95%'}}></div>
-=======
-                    Procesamiento de lenguaje natural con 30+ keywords en español boliviano.
-                  </p>
-                  <div className="flex justify-between text-xs">
-                    <span className="text-gray-600">4 emociones detectadas</span>
-                    <span className="text-green-600 font-semibold">20% DL</span>
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
                   </div>
                 </div>
 
@@ -233,18 +200,12 @@ export default function MLDashboardPage() {
                   <p className="text-sm text-gray-700 mb-3">
                     CNN simulado tipo YOLO para detectar personas y calcular ocupación en tiempo real.
                   </p>
-<<<<<<< HEAD
                   <div className="flex justify-between items-center text-xs">
                     <span className="text-gray-600">6 vehículos monitoreados</span>
                     <span className="bg-indigo-600 text-white px-2 py-1 rounded-full font-semibold">80% ✓</span>
                   </div>
                   <div className="mt-2 h-2 bg-indigo-200 rounded-full overflow-hidden">
                     <div className="h-full bg-indigo-600 rounded-full" style={{width: '80%'}}></div>
-=======
-                  <div className="flex justify-between text-xs">
-                    <span className="text-gray-600">Capacidad: 40 pasajeros</span>
-                    <span className="text-indigo-600 font-semibold">20% DL</span>
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
                   </div>
                 </div>
 
@@ -262,18 +223,12 @@ export default function MLDashboardPage() {
                   <p className="text-sm text-gray-700 mb-3">
                     K-means con 4 clusters: COMMUTER, STUDENT, OCCASIONAL, TOURIST.
                   </p>
-<<<<<<< HEAD
                   <div className="flex justify-between items-center text-xs">
                     <span className="text-gray-600">DBSCAN configurado</span>
                     <span className="bg-orange-600 text-white px-2 py-1 rounded-full font-semibold">70%</span>
                   </div>
                   <div className="mt-2 h-2 bg-orange-200 rounded-full overflow-hidden">
                     <div className="h-full bg-orange-600 rounded-full" style={{width: '70%'}}></div>
-=======
-                  <div className="flex justify-between text-xs">
-                    <span className="text-gray-600">Modelo: K-means</span>
-                    <span className="text-orange-600 font-semibold">30% ML</span>
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
                   </div>
                 </div>
 
@@ -385,12 +340,9 @@ export default function MLDashboardPage() {
         {activeTab === 'lstm' && <LSTMPredictionChart />}
         {activeTab === 'sentiment' && <SentimentAnalysisDashboard />}
         {activeTab === 'occupancy' && <OccupancyMonitor />}
-<<<<<<< HEAD
         {activeTab === 'segmentation' && <UserSegmentationDashboard />}
         {activeTab === 'alerts' && <AlertsDashboard />}
         {activeTab === 'history' && <PredictionHistoryDashboard />}
-=======
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
       </div>
     </div>
   );

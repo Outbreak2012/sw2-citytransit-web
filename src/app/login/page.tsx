@@ -9,12 +9,8 @@ import { z } from 'zod'
 import toast from 'react-hot-toast'
 import { authService } from '@/services/authService'
 import { useAuthStore } from '@/store/authStore'
-<<<<<<< HEAD
 import { Lock, Mail } from 'lucide-react'
 import CityTransitLogo from '@/components/ui/CityTransitLogo'
-=======
-import { Bus, Lock, Mail } from 'lucide-react'
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
 
 const loginSchema = z.object({
   email: z.string().email('Email inválido'),
@@ -69,19 +65,10 @@ export default function LoginPage() {
         {/* Logo y título */}
         <div className="text-center">
           <div className="flex justify-center">
-<<<<<<< HEAD
             <CityTransitLogo size="lg" variant="icon" className="transform hover:scale-105 transition-transform duration-300" />
           </div>
           <h2 className="mt-6 text-3xl font-extrabold text-neutral-900 dark:text-neutral-50">
             City<span className="text-gradient">Transit</span> Admin
-=======
-            <div className="bg-gradient-to-br from-primary-400 to-secondary-400 p-4 rounded-2xl shadow-soft transform hover:scale-105 transition-transform duration-300">
-              <Bus className="h-12 w-12 text-white" />
-            </div>
-          </div>
-          <h2 className="mt-6 text-3xl font-extrabold text-neutral-900 dark:text-neutral-50">
-            CityTransit Admin
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
           </h2>
           <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400 font-medium">
             Panel Administrativo

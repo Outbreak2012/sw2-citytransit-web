@@ -63,19 +63,11 @@ analyticsClient.interceptors.request.use(
 analyticsClient.interceptors.response.use(
   (response) => response,
   async (error) => {
-<<<<<<< HEAD
     // No hacer logout automático por errores del Analytics Service
     // El servicio de ML es opcional y puede tener configuración JWT diferente
     if (error.response?.status === 401 || error.response?.status === 403) {
       console.warn('Analytics Service: Error de autenticación - el servicio puede requerir configuración adicional')
       // NO hacer logout, solo loguear el error
-=======
-    // Si hay error de autenticación, redirigir al login
-    if (error.response?.status === 401 || error.response?.status === 403) {
-      console.error('Analytics Service: Token JWT inválido o expirado')
-      useAuthStore.getState().logout()
-      window.location.href = '/login'
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
     }
     return Promise.reject(error)
   }

@@ -1,6 +1,5 @@
 'use client'
 
-<<<<<<< HEAD
 import { useEffect, useState } from 'react'
 import { CreditCard, UserPlus, Bus, AlertCircle, Activity, Loader2 } from 'lucide-react'
 import { analyticsService } from '@/services/analytics'
@@ -45,11 +44,6 @@ const iconMap: Record<string, { icon: any; bg: string; color: string }> = {
 }
 
 const defaultActivities: ActivityItem[] = [
-=======
-import { CreditCard, UserPlus, Bus, AlertCircle } from 'lucide-react'
-
-const activities = [
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
   {
     id: 1,
     type: 'recarga',
@@ -92,7 +86,6 @@ const activities = [
   },
 ]
 
-<<<<<<< HEAD
 function formatTimeAgo(timestamp: string | Date): string {
   const date = new Date(timestamp)
   const now = new Date()
@@ -151,15 +144,11 @@ export default function RecentActivity() {
     return () => clearInterval(interval)
   }, [])
 
-=======
-export default function RecentActivity() {
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
   return (
     <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
       <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
         Actividad Reciente
       </h3>
-<<<<<<< HEAD
       {loading ? (
         <div className="flex items-center justify-center py-8">
           <Loader2 className="h-6 w-6 animate-spin text-gray-400" />
@@ -212,50 +201,3 @@ export default function RecentActivity() {
   )
 }
 
-=======
-      <div className="flow-root">
-        <ul className="-mb-8">
-          {activities.map((activity, activityIdx) => (
-            <li key={activity.id}>
-              <div className="relative pb-8">
-                {activityIdx !== activities.length - 1 ? (
-                  <span
-                    className="absolute top-5 left-5 -ml-px h-full w-0.5 bg-gray-200 dark:bg-gray-700"
-                    aria-hidden="true"
-                  />
-                ) : null}
-                <div className="relative flex items-start space-x-3">
-                  <div className="relative">
-                    <div
-                      className={`${activity.iconBg} h-10 w-10 rounded-full flex items-center justify-center ring-8 ring-white dark:ring-gray-800`}
-                    >
-                      <activity.icon
-                        className={`h-5 w-5 ${activity.iconColor}`}
-                      />
-                    </div>
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div>
-                      <div className="text-sm">
-                        <span className="font-medium text-gray-900 dark:text-white">
-                          {activity.user}
-                        </span>
-                      </div>
-                      <p className="mt-0.5 text-sm text-gray-500 dark:text-gray-400">
-                        {activity.description}
-                      </p>
-                    </div>
-                    <div className="mt-2 text-xs text-gray-400 dark:text-gray-500">
-                      {activity.time}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  )
-}
->>>>>>> fabac0f2f74003604ab000659c087738b2354031

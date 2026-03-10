@@ -1,20 +1,12 @@
-<<<<<<< HEAD
 import type { Metadata, Viewport } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
 import { Providers } from '@/components/providers/Providers'
 import Script from 'next/script'
-=======
-import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
-import './globals.css'
-import { Providers } from '@/components/providers/Providers'
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
 
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-<<<<<<< HEAD
   title: 'CityTransit - Sistema de Transporte Inteligente',
   description: 'Sistema inteligente de gestión de transporte público con IA y Machine Learning',
   manifest: '/manifest.json',
@@ -39,10 +31,6 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 1,
-=======
-  title: 'PayTransit - Sistema de Pago Inteligente',
-  description: 'Sistema de pago inteligente para transporte público',
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
 }
 
 export default function RootLayout({
@@ -52,7 +40,6 @@ export default function RootLayout({
 }) {
   return (
     <html lang="es" suppressHydrationWarning>
-<<<<<<< HEAD
       <head>
         <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -79,10 +66,6 @@ export default function RootLayout({
             `,
           }}
         />
-=======
-      <body className={inter.className}>
-        <Providers>{children}</Providers>
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
       </body>
     </html>
   )

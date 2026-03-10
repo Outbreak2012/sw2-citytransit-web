@@ -248,11 +248,7 @@ export default function OccupancyMonitor() {
               <div className="flex justify-between items-center">
                 <span className="text-sm text-gray-600">Confianza</span>
                 <span className="font-medium text-gray-700">
-<<<<<<< HEAD
                   {Math.round((vehicle.confianzaDeteccion ?? vehicle.confianza ?? 0.85) * 100)}%
-=======
-                  {Math.round(vehicle.confianzaDeteccion * 100)}%
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
                 </span>
               </div>
 
@@ -289,11 +285,7 @@ export default function OccupancyMonitor() {
           <div className="bg-indigo-50 rounded-lg p-4">
             <h4 className="font-semibold text-indigo-900 mb-2">Precisión</h4>
             <p className="text-indigo-700 text-sm">
-<<<<<<< HEAD
               {Math.round((vehicles.reduce((acc, v) => acc + (v.confianzaDeteccion ?? v.confianza ?? 0.85), 0) / vehicles.length) * 100)}%
-=======
-              {Math.round((vehicles.reduce((acc, v) => acc + v.confianzaDeteccion, 0) / vehicles.length) * 100)}%
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
             </p>
             <p className="text-indigo-600 text-xs mt-1">Confianza promedio</p>
           </div>

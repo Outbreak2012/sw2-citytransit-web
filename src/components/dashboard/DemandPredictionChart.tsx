@@ -2,7 +2,6 @@
 
 import { useQuery } from '@tanstack/react-query';
 import { analyticsService, type DemandPrediction } from '@/services/analytics-service';
-<<<<<<< HEAD
 import { exportService } from '@/services/export-service';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { TrendingUp, Users, AlertTriangle, CheckCircle, Activity, Download, FileText } from 'lucide-react';
@@ -11,21 +10,12 @@ import toast from 'react-hot-toast';
 export default function DemandPredictionChart() {
   // Query para obtener predicciones por hora
   const { data: predictionsRaw = [], isLoading: loading, error, refetch } = useQuery({
-=======
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
-import { TrendingUp, Users, AlertTriangle, CheckCircle, Activity } from 'lucide-react';
-
-export default function DemandPredictionChart() {
-  // Query para obtener predicciones por hora
-  const { data: predictions = [], isLoading: loading, error, refetch } = useQuery({
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
     queryKey: ['hourly-demand-prediction'],
     queryFn: () => analyticsService.getHourlyDemandPrediction(),
     refetchInterval: 5 * 60 * 1000, // Actualizar cada 5 minutos
     retry: 2,
   });
 
-<<<<<<< HEAD
   // Asegurar que predictions siempre sea un array
   const predictions = Array.isArray(predictionsRaw) ? predictionsRaw : [];
 
@@ -34,27 +24,14 @@ export default function DemandPredictionChart() {
       hora: pred.hour,
       pasajeros: Math.round(pred.predicted_demand || 0),
       confianza: Math.round((pred.confidence || 0) * 100),
-=======
-  const chartData = predictions.map((pred) => {
-    return {
-      hora: pred.hour,
-      pasajeros: Math.round(pred.predicted_demand),
-      confianza: Math.round(pred.confidence * 100),
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
       real: pred.actual_demand ? Math.round(pred.actual_demand) : null,
     };
   });
 
   const currentPrediction = predictions[0];
-<<<<<<< HEAD
   const maxDemand = predictions.length > 0 ? Math.max(...predictions.map(p => p.predicted_demand || 0)) : 0;
   const avgDemand = predictions.length > 0 
     ? Math.round(predictions.reduce((acc, p) => acc + (p.predicted_demand || 0), 0) / predictions.length)
-=======
-  const maxDemand = predictions.length > 0 ? Math.max(...predictions.map(p => p.predicted_demand)) : 0;
-  const avgDemand = predictions.length > 0 
-    ? Math.round(predictions.reduce((acc, p) => acc + p.predicted_demand, 0) / predictions.length)
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
     : 0;
 
   if (loading) {
@@ -101,7 +78,6 @@ export default function DemandPredictionChart() {
           <TrendingUp className="w-6 h-6 text-blue-600" />
           Predicción de Demanda (ML)
         </h2>
-<<<<<<< HEAD
         <div className="flex items-center gap-2">
           <button
             onClick={() => {
@@ -122,14 +98,6 @@ export default function DemandPredictionChart() {
             Actualizar
           </button>
         </div>
-=======
-        <button
-          onClick={() => refetch()}
-          className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
-        >
-          Actualizar
-        </button>
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
       </div>
 
       {/* KPIs */}

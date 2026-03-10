@@ -66,17 +66,11 @@ export interface OccupancyResult {
   capacidadMaxima: number;
   porcentajeOcupacion: number;
   nivelOcupacion: string;
-<<<<<<< HEAD
   confianzaDeteccion?: number;
   confianza?: number;
   requiereVehiculoAdicional: boolean;
   alertaSeguridad?: string | null;
   timestamp?: string;
-=======
-  confianzaDeteccion: number;
-  requiereVehiculoAdicional: boolean;
-  alertaSeguridad: string | null;
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
 }
 
 class MLService {
@@ -130,7 +124,6 @@ class MLService {
 
   // Deep Learning - Análisis de Ocupación
   async analyzeOccupancy(vehiculoId: number): Promise<OccupancyResult> {
-<<<<<<< HEAD
     try {
       const response = await axios.post(
         `${API_URL}/api/dl/occupancy-analysis`,
@@ -172,18 +165,6 @@ class MLService {
         timestamp: new Date().toISOString(),
       };
     }
-=======
-    const response = await axios.post(
-      `${API_URL}/api/dl/occupancy-analysis`,
-      {
-        vehiculoId,
-        rutaId: 1,
-        imagenBase64: 'simulated',
-      },
-      this.getAuthHeaders()
-    );
-    return response.data;
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
   }
 
   // Estado de los modelos

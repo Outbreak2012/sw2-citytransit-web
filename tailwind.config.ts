@@ -105,7 +105,6 @@ const config: Config = {
       boxShadow: {
         'soft': '0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04)',
         'soft-lg': '0 10px 40px -15px rgba(0, 0, 0, 0.1), 0 20px 25px -5px rgba(0, 0, 0, 0.04)',
-<<<<<<< HEAD
         'soft-xl': '0 20px 60px -20px rgba(0, 0, 0, 0.12), 0 30px 40px -10px rgba(0, 0, 0, 0.06)',
         'glow-primary': '0 0 20px rgba(14, 165, 233, 0.15), 0 0 60px rgba(14, 165, 233, 0.05)',
         'glow-secondary': '0 0 20px rgba(217, 70, 239, 0.15), 0 0 60px rgba(217, 70, 239, 0.05)',
@@ -122,19 +121,12 @@ const config: Config = {
         'bounce-soft': 'bounceSoft 0.6s ease-out',
         'gradient-x': 'gradientX 3s ease infinite',
         'spin-slow': 'spin 3s linear infinite',
-=======
-      },
-      animation: {
-        'fade-in': 'fadeIn 0.3s ease-in-out',
-        'slide-in': 'slideIn 0.3s ease-out',
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
       },
       keyframes: {
         fadeIn: {
           '0%': { opacity: '0' },
           '100%': { opacity: '1' },
         },
-<<<<<<< HEAD
         fadeInUp: {
           '0%': { opacity: '0', transform: 'translateY(16px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
@@ -143,13 +135,10 @@ const config: Config = {
           '0%': { opacity: '0', transform: 'translateY(-10px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
-=======
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
         slideIn: {
           '0%': { transform: 'translateY(-10px)', opacity: '0' },
           '100%': { transform: 'translateY(0)', opacity: '1' },
         },
-<<<<<<< HEAD
         slideInRight: {
           '0%': { transform: 'translateX(20px)', opacity: '0' },
           '100%': { transform: 'translateX(0)', opacity: '1' },
@@ -167,8 +156,6 @@ const config: Config = {
           '0%, 100%': { 'background-position': '0% 50%' },
           '50%': { 'background-position': '100% 50%' },
         },
-=======
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
       },
     },
   },

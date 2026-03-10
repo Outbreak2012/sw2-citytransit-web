@@ -1,8 +1,7 @@
-﻿'use client'
+'use client'
 
 import { useState, useEffect } from 'react'
 import { useAuthStore } from '@/store/authStore'
-<<<<<<< HEAD
 import { usuarioService } from '@/services/usuarioService'
 import { tarjetaService } from '@/services/tarjetaService'
 import { vehiculoService } from '@/services/vehiculoService'
@@ -26,24 +25,16 @@ interface DashboardStats {
   transaccionesHoy: number
   ingresosDia: number
 }
-=======
-import { CreditCard, Users, Bus, Route, RefreshCw, AlertCircle } from 'lucide-react'
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
 
 export default function DashboardPage() {
   const { user } = useAuthStore()
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-<<<<<<< HEAD
   const [stats, setStats] = useState<DashboardStats>({
-=======
-  const [stats, setStats] = useState({
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
     totalUsuarios: 0,
     totalTarjetas: 0,
     totalVehiculos: 0,
     totalRutas: 0,
-<<<<<<< HEAD
     saldoTotal: 0,
     usuariosActivos: 0,
     vehiculosActivos: 0,
@@ -51,10 +42,6 @@ export default function DashboardPage() {
     ingresosDia: 0
   })
   const [recentActivity, setRecentActivity] = useState<any[]>([])
-=======
-    saldoTotal: 0
-  })
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
 
   useEffect(() => {
     loadData()
@@ -63,7 +50,6 @@ export default function DashboardPage() {
   const loadData = async () => {
     try {
       setLoading(true)
-<<<<<<< HEAD
       setError(null)
       
       // Cargar datos reales desde las APIs
@@ -151,18 +137,6 @@ export default function DashboardPage() {
     } catch (err) {
       console.error('Error loading dashboard data:', err)
       setError('Error al cargar datos del dashboard')
-=======
-      // AquÃ­ se cargarÃ­an los datos reales
-      setStats({
-        totalUsuarios: 10,
-        totalTarjetas: 25,
-        totalVehiculos: 15,
-        totalRutas: 8,
-        saldoTotal: 150000
-      })
-    } catch (err) {
-      setError('Error al cargar datos')
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
     } finally {
       setLoading(false)
     }
@@ -179,7 +153,6 @@ export default function DashboardPage() {
 
   return (
     <div className="p-6 space-y-6 animate-fade-in">
-<<<<<<< HEAD
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
@@ -200,20 +173,6 @@ export default function DashboardPage() {
             Actualizar
           </button>
         </div>
-=======
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold text-neutral-900 dark:text-neutral-50">Dashboard Administrativo</h1>
-          <p className="text-neutral-600 dark:text-neutral-400 mt-1">Bienvenido, {user?.nombreCompleto || 'Administrador'} 👋</p>
-        </div>
-        <button
-          onClick={loadData}
-          className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-primary-500 to-secondary-500 text-white rounded-xl hover:from-primary-600 hover:to-secondary-600 transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-105"
-        >
-          <RefreshCw className="w-4 h-4" />
-          Actualizar
-        </button>
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
       </div>
 
       {error && (
@@ -223,41 +182,27 @@ export default function DashboardPage() {
         </div>
       )}
 
-<<<<<<< HEAD
       {/* Stats Cards - Row 1 */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <Link href="/dashboard/usuarios" className="card-pastel group hover:shadow-xl cursor-pointer">
-=======
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div className="card-pastel group hover:shadow-xl">
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
           <div className="p-6">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-neutral-600 dark:text-neutral-400 text-sm font-semibold uppercase tracking-wide">Usuarios</p>
                 <p className="text-3xl font-bold text-neutral-900 dark:text-neutral-50 mt-2">{stats.totalUsuarios}</p>
-<<<<<<< HEAD
                 <p className="text-sm text-success-600 dark:text-success-400 mt-1 font-medium flex items-center gap-1">
                   <CheckCircle className="w-3 h-3" />
                   {stats.usuariosActivos} activos
                 </p>
-=======
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
               </div>
               <div className="bg-gradient-to-br from-primary-400 to-primary-600 p-3 rounded-xl shadow-md group-hover:scale-110 transition-transform duration-200">
                 <Users className="w-6 h-6 text-white" />
               </div>
             </div>
           </div>
-<<<<<<< HEAD
         </Link>
 
         <Link href="/dashboard/tarjetas" className="card-pastel group hover:shadow-xl cursor-pointer">
-=======
-        </div>
-
-        <div className="card-pastel group hover:shadow-xl">
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
           <div className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -272,60 +217,41 @@ export default function DashboardPage() {
               </div>
             </div>
           </div>
-<<<<<<< HEAD
         </Link>
 
         <Link href="/dashboard/vehiculos" className="card-pastel group hover:shadow-xl cursor-pointer">
-=======
-        </div>
-
-        <div className="card-pastel group hover:shadow-xl">
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
           <div className="p-6">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-neutral-600 dark:text-neutral-400 text-sm font-semibold uppercase tracking-wide">Vehículos</p>
                 <p className="text-3xl font-bold text-neutral-900 dark:text-neutral-50 mt-2">{stats.totalVehiculos}</p>
-<<<<<<< HEAD
                 <p className="text-sm text-success-600 dark:text-success-400 mt-1 font-medium flex items-center gap-1">
                   <Activity className="w-3 h-3" />
                   {stats.vehiculosActivos} en servicio
                 </p>
-=======
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
               </div>
               <div className="bg-gradient-to-br from-secondary-400 to-secondary-600 p-3 rounded-xl shadow-md group-hover:scale-110 transition-transform duration-200">
                 <Bus className="w-6 h-6 text-white" />
               </div>
             </div>
           </div>
-<<<<<<< HEAD
         </Link>
 
         <Link href="/dashboard/rutas" className="card-pastel group hover:shadow-xl cursor-pointer">
-=======
-        </div>
-
-        <div className="card-pastel group hover:shadow-xl">
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
           <div className="p-6">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-neutral-600 dark:text-neutral-400 text-sm font-semibold uppercase tracking-wide">Rutas</p>
                 <p className="text-3xl font-bold text-neutral-900 dark:text-neutral-50 mt-2">{stats.totalRutas}</p>
-<<<<<<< HEAD
                 <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-1 font-medium">
                   Activas en el sistema
                 </p>
-=======
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
               </div>
               <div className="bg-gradient-to-br from-accent-400 to-accent-600 p-3 rounded-xl shadow-md group-hover:scale-110 transition-transform duration-200">
                 <Route className="w-6 h-6 text-white" />
               </div>
             </div>
           </div>
-<<<<<<< HEAD
         </Link>
       </div>
 
@@ -496,27 +422,6 @@ export default function DashboardPage() {
                 <p className="text-xs text-success-600 dark:text-success-400">Operativo</p>
               </div>
             </div>
-=======
-        </div>
-      </div>
-
-      <div className="card-pastel">
-        <div className="p-6">
-          <h2 className="text-xl font-bold text-neutral-900 dark:text-neutral-50 mb-6">Gestión Rápida</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            <button className="p-4 bg-gradient-to-br from-primary-50 to-primary-100 dark:from-primary-900/20 dark:to-primary-800/20 hover:from-primary-100 hover:to-primary-200 dark:hover:from-primary-800/30 dark:hover:to-primary-700/30 rounded-xl text-primary-700 dark:text-primary-300 font-semibold transition-all duration-200 shadow-sm hover:shadow-md transform hover:scale-105">
-              Ver Usuarios
-            </button>
-            <button className="p-4 bg-gradient-to-br from-success-50 to-success-100 dark:from-success-900/20 dark:to-success-800/20 hover:from-success-100 hover:to-success-200 dark:hover:from-success-800/30 dark:hover:to-success-700/30 rounded-xl text-success-700 dark:text-success-300 font-semibold transition-all duration-200 shadow-sm hover:shadow-md transform hover:scale-105">
-              Gestionar Tarjetas
-            </button>
-            <button className="p-4 bg-gradient-to-br from-secondary-50 to-secondary-100 dark:from-secondary-900/20 dark:to-secondary-800/20 hover:from-secondary-100 hover:to-secondary-200 dark:hover:from-secondary-800/30 dark:hover:to-secondary-700/30 rounded-xl text-secondary-700 dark:text-secondary-300 font-semibold transition-all duration-200 shadow-sm hover:shadow-md transform hover:scale-105">
-              Gestionar Vehículos
-            </button>
-            <button className="p-4 bg-gradient-to-br from-accent-50 to-accent-100 dark:from-accent-900/20 dark:to-accent-800/20 hover:from-accent-100 hover:to-accent-200 dark:hover:from-accent-800/30 dark:hover:to-accent-700/30 rounded-xl text-accent-700 dark:text-accent-300 font-semibold transition-all duration-200 shadow-sm hover:shadow-md transform hover:scale-105">
-              Gestionar Rutas
-            </button>
->>>>>>> fabac0f2f74003604ab000659c087738b2354031
           </div>
         </div>
       </div>
